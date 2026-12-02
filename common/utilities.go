@@ -165,7 +165,8 @@ func ValidateFS(in string) error {
 			} else {
 				continue
 			}
-			if i < len(in)-1 && in[i+1] == ':' {
+			// An unquoted colon that ends the string or is followed by another colon delimits an empty component.
+			if i == len(in)-1 || in[i+1] == ':' {
 				return errors.Wrap(ErrParse, "Error parsing formatted string. Found empty component")
 			}
 		}
