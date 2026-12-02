@@ -301,6 +301,61 @@ func TestUnbindFS(t *testing.T) {
 		// empty part
 		s:       `cpe:2.3::2glux*:??com_sexypolling??:0.9.1:-:-:*:-:joomla\!:*:*`,
 		wantErr: common.ErrParse,
+	}, {
+		// trailing empty other
+		s:       `cpe:2.3:a:d-bus_project:d-bus:1.2.4.4:*:*:*:*:*:*:`,
+		wantErr: common.ErrParse,
+	}, {
+		// value `foo\` then an unescaped colon
+		s:       `cpe:2.3:a:d-bus_project:d-bus:1.2.4.4:*:*:*:*:*:foo\\:`,
+		wantErr: common.ErrParse,
+	}, {
+		s: `cpe:2.3:a:d-bus_project:d-bus:1.2.4.4:*:*:*:*:*:*:permissive`,
+		expected: common.WellFormedName{
+			"part":       "a",
+			"vendor":     `d\-bus_project`,
+			"product":    `d\-bus`,
+			"version":    `1\.2\.4\.4`,
+			"update":     any,
+			"edition":    any,
+			"sw_edition": any,
+			"target_sw":  any,
+			"target_hw":  any,
+			"other":      "permissive",
+			"language":   any,
+		},
+	}, {
+		// escaped colon at the end of the value
+		s: `cpe:2.3:a:d-bus_project:d-bus:1.2.4.4:*:*:*:*:*:*:foo\:`,
+		expected: common.WellFormedName{
+			"part":       "a",
+			"vendor":     `d\-bus_project`,
+			"product":    `d\-bus`,
+			"version":    `1\.2\.4\.4`,
+			"update":     any,
+			"edition":    any,
+			"sw_edition": any,
+			"target_sw":  any,
+			"target_hw":  any,
+			"other":      `foo\:`,
+			"language":   any,
+		},
+	}, {
+		// three backslashes escape the trailing colon
+		s: `cpe:2.3:a:d-bus_project:d-bus:1.2.4.4:*:*:*:*:*:*:foo\\\:`,
+		expected: common.WellFormedName{
+			"part":       "a",
+			"vendor":     `d\-bus_project`,
+			"product":    `d\-bus`,
+			"version":    `1\.2\.4\.4`,
+			"update":     any,
+			"edition":    any,
+			"sw_edition": any,
+			"target_sw":  any,
+			"target_hw":  any,
+			"other":      `foo\\\:`,
+			"language":   any,
+		},
 	},
 	}
 

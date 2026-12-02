@@ -335,6 +335,22 @@ func TestValidateFS(t *testing.T) {
 		// the same with one component too many
 		s:       `cpe:2.3:a:vendor:product:1\\:2:*:*:*:*:*:*:*`,
 		wantErr: ErrParse,
+	}, {
+		// trailing empty other
+		s:       `cpe:2.3:a:d-bus_project:d-bus:1.2.4.4:*:*:*:*:*:*:`,
+		wantErr: ErrParse,
+	}, {
+		// value `foo\` then an unescaped colon
+		s:       `cpe:2.3:a:d-bus_project:d-bus:1.2.4.4:*:*:*:*:*:foo\\:`,
+		wantErr: ErrParse,
+	}, {
+		s: `cpe:2.3:a:d-bus_project:d-bus:1.2.4.4:*:*:*:*:*:*:permissive`,
+	}, {
+		// escaped colon at the end of the value
+		s: `cpe:2.3:a:d-bus_project:d-bus:1.2.4.4:*:*:*:*:*:*:foo\:`,
+	}, {
+		// three backslashes escape the trailing colon
+		s: `cpe:2.3:a:d-bus_project:d-bus:1.2.4.4:*:*:*:*:*:*:foo\\\:`,
 	},
 	}
 
