@@ -116,9 +116,11 @@ func compare(source, target interface{}) Relation {
 	// matching is case insensitive, convert strings to lowercase.
 	if s, ok = source.(string); ok {
 		s = strings.ToLower(s)
+		source = s
 	}
 	if t, ok = target.(string); ok {
 		t = strings.ToLower(t)
+		target = t
 	}
 	// Unquoted wildcard characters yield an undefined result.
 	if common.ContainsWildcards(t) {

@@ -548,6 +548,40 @@ func TestMatcher(t *testing.T) {
 		expectedIsEqual:    false,
 		expectedIsSubset:   false,
 		expectedIsSuperset: true,
+	}, {
+		wfn: common.WellFormedName{
+			"part":    "a",
+			"vendor":  "Apache",
+			"product": "Tomcat",
+			"version": `8\.0\.36`,
+		},
+		wfn2: common.WellFormedName{
+			"part":    "a",
+			"vendor":  "apache",
+			"product": "tomcat",
+			"version": `8\.0\.36`,
+		},
+		expectedIsDisjoint: false,
+		expectedIsEqual:    true,
+		expectedIsSubset:   true,
+		expectedIsSuperset: true,
+	}, {
+		wfn: common.WellFormedName{
+			"part":    "a",
+			"vendor":  "apache",
+			"product": "tomcat",
+			"version": `8\.0\.36`,
+		},
+		wfn2: common.WellFormedName{
+			"part":    "a",
+			"vendor":  "Apache",
+			"product": "Tomcat",
+			"version": any,
+		},
+		expectedIsDisjoint: false,
+		expectedIsEqual:    false,
+		expectedIsSubset:   true,
+		expectedIsSuperset: false,
 	},
 	}
 
